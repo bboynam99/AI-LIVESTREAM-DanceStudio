@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI IDOL STAGE</title>
+  <link rel="preload" href="/static/css/stage.css?v=3" as="style" fetchpriority="high" />
+  <link rel="preload" href="/assets/audio/idle_bgm.wav" as="audio" />
+  <link rel="stylesheet" href="/static/css/stage.css?v=3" />
+</head>
+<body class="stage-body theme-tiktok_studio ratio-9-16">
+  <!-- Nút kích hoạt âm thanh (Trình duyệt yêu cầu 1 tương tác nếu không chạy qua OBS) -->
+  <div id="audioUnlockBanner" class="audio-unlock-banner hidden">
+    <button id="btnUnlockAudio" class="unlock-btn">
+      🔊 Nhấn để Bật Âm Thanh Sân Khấu &amp; Giọng MC
+    </button>
+  </div>
+
+  <!-- Khung chứa Sân khấu chính (Tự động co giãn theo tỷ lệ 9:16, 16:9 hoặc 1:1) -->
+  <div id="stageContainer" class="stage-container border-none">
+    <!-- Lớp 1: Nền Sân Khấu Tùy Chỉnh -->
+    <div id="stageBackground" class="stage-background"></div>
+
+    <!-- Lớp 2: Chế độ Video Loop Dual-Buffer (Chuyển cảnh 0ms không đen hình) -->
+    <div id="videoEngineLayer" class="video-engine-layer hidden">
+      <video id="videoBufferA" class="stage-video active" loop muted playsinline preload="auto"></video>
+      <video id="videoBufferB" class="stage-video" loop muted playsinline preload="auto"></video>
+    </div>
+
+    <!-- Lớp 3: Chế độ Cận Cảnh Idol (Thigh-Up Portrait) & Rèm Đen Đom Đóm Vàng (60 FPS) -->
+    <canvas id="idolStageCanvas" class="idol-stage-canvas"></canvas>
+
+    <!-- Lớp 4: Hiệu ứng Chớp Sáng Chuyển Cảnh (Flash Transition) -->
+    <div id="stageFlashOverlay" class="stage-flash-overlay"></div>
+
+    <!-- Lớp 5: Giao Diện TikTok Live Chuẩn Như Ảnh Mẫu (Trong suốt, Tôn Trọn Vẹn Idol) -->
+    <div id="stageHudLayer" class="stage-hud-layer">
+      <!-- HÀNG ĐỈNH: Header TikTok Live (Avatar + Tên + Tim + Follow + Khán giả + Bảng Xếp Hạng) -->
+      <div class="tiktok-top-section">
+        <div id="widgetHeaderBadge" class="tiktok-header-row">
+          <!-- Cụm Chủ Phòng (Trái) -->
+          <div class="tiktok-host-pill">
+            <div class="host-avatar">
+              <span class="avatar-ring">🌸</span>
+            </div>
+            <div class="host-info">
+              <div id="roomTitleText" class="room-title-text">Mợ iu🌸</div>
+              <div class="host-likes">
+                <span>♥</span>
+                <span id="sessionCoinBadge">2.9K</span>
+              </div>
+            </div>
+            <div class="tiktok-follow-btn">+ Follow</div>
+          </div>
+
+          <!-- Cụm Khán Giả & Top Gifter (Phải) -->
+          <div class="tiktok-viewers-right">
+            <div class="top-mini-avatars">
+              <div class="mini-gifter-bubble g1"><span>10+</span></div>
+              <div class="mini-gifter-bubble g2"><span>10+</span></div>
+            </div>
+            <div class="viewer-count-pill">78</div>
+            <div class="tiktok-close-x">✕</div>
+          </div>
+        </div>
+
+        <!-- Hàng Phụ: Bảng xếp hạng hằng ngày (Trái) & Phòng trưng bày / Mục tiêu (Phải) -->
+        <div class="tiktok-sub-header-row">
+          <div id="widgetLeaderboard" class="tiktok-sub-pill">
+            <span class="fire-icon">🔥</span>
+            <div id="leaderboardList" class="leaderboard-inline">
+              <span>Bảng xếp hạng hằng ngày</span>
+            </div>
+          </div>
+
+          <div id="widgetGiftGoal" class="tiktok-sub-pill goal-pill">
+            <span id="giftGoalTitle">Phòng trư...</span>
+            <span id="giftGoalProgressText" class="goal-num">7/10</span>
+            <div class="goal-mini-bar">
+              <div id="giftGoalFill" class="goal-fill" style="width: 70%"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- KHU VỰC GIỮA TRÊN: Chữ Neon "500x Dance" (Trái) & 2 Viên Nang Quà Tặng "Dance / I WILL DANCE" (Phải) -->
+      <div class="tiktok-mid-floating">
+        <!-- Chữ Neon 500x Dance bên trái vai Idol -->
+        <div id="widgetNowDancing" class="neon-dance-watermark">
+          <div id="nowDancingBadge" class="neon-line-1">500x</div>
+          <div class="neon-line-2">Dance</div>
+          <div id="nowDancingName" class="neon-sub-status">Idle Groove</div>
+          <div id="nowDancingTimer" class="neon-timer-badge hidden">∞</div>
+          <div id="nowDancingRequester" class="hidden"></div>
+          <div id="queueCounterBadge" class="neon-queue-tag">Hàng đợi: 0</div>
+        </div>
+
+        <!-- 2 Viên Nang Vòm (Dome Capsules) bên phải vai Idol giống hệt ảnh mẫu -->
+        <div id="widgetDanceMenu" class="tiktok-capsules-container">
+          <div class="tiktok-dome-capsule">
+            <div class="dome-glass">
+              <div class="dome-icon">🔮</div>
+              <div class="dome-sub-tag">I WILL DANCE</div>
+            </div>
+            <div class="dome-label">Dance</div>
+          </div>
+
+          <div class="tiktok-dome-capsule">
+            <div class="dome-glass">
+              <div class="dome-icon">💖</div>
+            </div>
+            <div class="dome-label">I WILL DANCE</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Thông báo Nổ Quà (Hiển thị gọn bên trái khi có người tặng quà) -->
+      <div id="giftAlertPopup" class="gift-alert-popup hidden">
+        <div id="giftAlertIcon" class="gift-alert-icon">🌹</div>
+        <div class="gift-alert-content">
+          <div id="giftAlertSender" class="gift-alert-sender">Đại Gia Hoàng Long</div>
+          <div id="giftAlertDetail" class="gift-alert-detail">Đã tặng 1x Hoa Hồng</div>
+          <div id="giftAlertDance" class="gift-alert-dance">⚡ Vũ Đạo Thả Tim Cute</div>
+        </div>
+      </div>
+
+      <!-- KHU VỰC ĐÁY TRONG SUỐT: Luồng Bình Luận TikTok Live & Thanh Nhập Tin Nhắn + Quà Tặng -->
+      <div class="tiktok-bottom-section">
+        <!-- Phụ đề giọng nói MC (Mặc định ẩn để chỉ có Idol trong khung hình) -->
+        <div id="widgetMcSubtitle" class="hud-mc-subtitle hidden">
+          <span class="mc-wave-icon">🎙️</span>
+          <span id="mcSubtitleText" class="mc-subtitle-text"></span>
+        </div>
+
+        <!-- Luồng Chat Trong Suốt Bên Dưới Trái (Giống hệt ảnh mẫu TikTok Live) -->
+        <div id="widgetMarquee" class="tiktok-chat-stream">
+          <div class="chat-line pinned-line">
+            <span class="chat-avatar">🕺</span>
+            <span class="badge-level">💎 14</span>
+            <span class="badge-clan">🧡 Meo</span>
+            <span id="marqueeTextContent" class="chat-highlight-text">GIANG TUẤN ANH TUYỂN IDO NHẢY</span>
+          </div>
+
+          <div id="liveChatFeedList" class="live-chat-feed-list">
+            <div class="chat-line">
+              <span class="chat-user">@🖤 • B_T_N...!!! • 🧸🌸</span>
+              <span class="chat-msg">helo anh</span>
+            </div>
+            <div class="chat-line">
+              <span class="chat-avatar">🐕</span>
+              <span class="badge-clan">🧡 Meo</span>
+              <span class="chat-user">🖤 • B_T_N...!!! • 🧸🌸</span>
+              <span class="chat-msg">A</span>
+            </div>
+            <div class="chat-line join-line">
+              <span class="circle-icon">👋</span>
+              <span class="join-text"><strong>Halu Shopping</strong> đã tham gia</span>
+            </div>
+            <div class="chat-line like-line">
+              <span class="circle-icon">🤍</span>
+              <span class="like-text">🌸 <strong>Gà ONYX</strong> 🌸 đã thích phiên LIVE</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Thanh Công Cụ Đáy TikTok Live (Nhập... 😊 + 👥 + 🌹 + 🎁 + ↪️) -->
+        <div class="tiktok-bottom-bar">
+          <div class="tiktok-input-pill">
+            <span>Nhập...</span>
+            <span class="smiley-icon">😊</span>
+          </div>
+          <div class="tiktok-action-icons">
+            <div class="tt-circle-btn people-btn">👥</div>
+            <div class="tt-circle-btn rose-btn">🌹</div>
+            <div class="tt-circle-btn gift-btn">🎁</div>
+            <div class="tt-circle-btn share-btn">
+              <span>↪</span>
+              <small class="share-count">4</small>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/static/js/audio_mixer.js?v=4" defer></script>
+  <script src="/static/js/stage_renderer.js?v=4" defer></script>
+  <script src="/static/js/stage_controller.js?v=4" defer></script>
+</body>
+</html>

@@ -1,0 +1,35 @@
+# Bảo mật & Biến môi trường (Security Rules)
+.env
+*.env
+client_secrets.json
+*secret*.json
+*.pem
+*.key
+
+# Cơ sở dữ liệu & Cache
+*.db
+*.sqlite
+*.sqlite3
+config/active_config.json
+assets/audio/tts_cache/
+assets/audio/tts_cache/*.mp3
+assets/audio/tts_cache/*.wav
+
+# Python bytecode & môi trường ảo
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+.venv/
+env/
+.pytest_cache/
+
+# Logs
+logs/
+*.log
+
+# OS & IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

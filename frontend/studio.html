@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Livestream Idol Dance & Off-Screen MC - Bàn Đạo Diễn & Thiết Kế Phòng Live</title>
+  <link rel="preload" href="/static/css/studio.css" as="style" fetchpriority="high" />
+  <link rel="stylesheet" href="/static/css/studio.css" />
+</head>
+<body>
+  <!-- Thanh Header Đạo Diễn -->
+  <header class="studio-header">
+    <div class="header-brand">
+      <span class="brand-badge">LIVE STUDIO PRO</span>
+      <h1>Hệ Thống AI Livestream Idol Dance &amp; MC Khuấy Động</h1>
+      <span class="hw-badge" title="Tối ưu hóa cho i5-10400 + NVIDIA GTX 1060 6GB">
+        ⚡ Tối ưu GTX 1060 6GB • 60 FPS
+      </span>
+    </div>
+    <div class="header-actions">
+      <button id="btnAutoSim" class="btn btn-sim">
+        🤖 Tự Động Giả Lập Khán Giả: <span id="simStatusText">TẮT</span>
+      </button>
+      <a href="/stage?obs=1" target="_blank" class="btn btn-primary">
+        📺 Mở Màn Hình Sân Khấu Riêng (OBS)
+      </a>
+      <button id="btnCopyObsUrl" class="btn btn-outline">
+        📋 Copy Link OBS Browser Source
+      </button>
+      <button id="btnResetConfig" class="btn btn-danger-outline">
+        🔄 Khôi Phục Mặc Định
+      </button>
+    </div>
+  </header>
+
+  <!-- Bố cục 3 Cột Chuyên Nghiệp -->
+  <main class="studio-grid">
+    <!-- CỘT 1: MÀN HÌNH PREVIEW SÂN KHẤU TRỰC TIẾP & ĐIỀU KHIỂN NHANH VŨ ĐẠO -->
+    <section class="panel preview-panel">
+      <div class="panel-header">
+        <h2>🎬 Sân Khấu Trực Tiếp (Chỉ Idol)</h2>
+        <div style="display: flex; align-items: center; gap: 6px;">
+          <button id="btnTogglePreviewMute" class="btn btn-sm btn-outline" title="Bật hoặc tắt tiếng khung Preview khi dùng OBS">
+            🔊 Tiếng: BẬT
+          </button>
+          <span id="wsConnectionBadge" class="status-pill online">● Đã kết nối</span>
+        </div>
+      </div>
+
+      <div class="stage-iframe-wrapper">
+        <iframe id="stagePreviewFrame" src="/stage?v=4" title="Live Stage Preview"></iframe>
+      </div>
+
+      <div class="quick-dance-bar">
+        <div class="bar-label">Chuyển Điệu Nhảy Thủ Công (Đạo Diễn):</div>
+        <div class="dance-btn-group">
+          <button class="btn-tier tier-idle" data-tier="idle">✨ Chờ Quà (Idle)</button>
+          <button class="btn-tier tier-1" data-tier="tier_1">🌹 Tier 1: Cute</button>
+          <button class="btn-tier tier-2" data-tier="tier_2">🕶️ Tier 2: K-Pop</button>
+          <button class="btn-tier tier-3" data-tier="tier_3">💸 Tier 3: VIP Club</button>
+          <button class="btn-tier tier-4" data-tier="tier_4">🦁 Tier 4: Vũ Trụ</button>
+        </div>
+        <div class="queue-action-row">
+          <button id="btnSkipDance" class="btn btn-sm btn-outline">⏭️ Qua Lượt Nhảy Kế Tiếp</button>
+          <button id="btnClearQueue" class="btn btn-sm btn-outline">🗑️ Xóa Hàng Đợi</button>
+          <button id="btnResetStats" class="btn btn-sm btn-outline">🏆 Reset Xu &amp; Bảng Phong Thần</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- CỘT 2: BÀN BẮN QUÀ TẶNG, ĐIỀU KHIỂN OFF-SCREEN MC & HÀNG ĐỢI VŨ ĐẠO -->
+    <section class="panel interaction-panel">
+      <!-- Khối 1: Giả lập Khán giả Tặng Quà theo Giá Trị -->
+      <div class="sub-card">
+        <div class="card-title-row">
+          <h3>🎁 Bắn Quà Tặng Khán Giả (Idol Nhảy Theo Giá Trị Quà)</h3>
+          <span class="hint-tag">Cộng dồn Combo tự động nâng Tier!</span>
+        </div>
+
+        <div class="gift-sender-row">
+          <div class="form-group flex-1">
+            <label>Tên Khán Giả / Đại Gia:</label>
+            <input type="text" id="inputGiftSender" value="Đại Gia Hoàng Long" placeholder="Nhập tên người tặng..." />
+          </div>
+          <div class="form-group qty-group">
+            <label>Số Lượng Combo:</label>
+            <select id="selectGiftQty">
+              <option value="1">x1 (Đơn)</option>
+              <option value="5">x5 Combo</option>
+              <option value="10">x10 Combo</option>
+              <option value="25">x25 Combo</option>
+              <option value="50">x50 Combo</option>
+              <option value="100">x100 Siêu Combo</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="giftButtonsGrid" class="gift-buttons-grid">
+          <!-- Tự động render từ catalog -->
+        </div>
+      </div>
+
+      <!-- Khối 2: Bàn Điều Khiển MC Khuấy Động Ngoài Khung Hình -->
+      <div class="sub-card">
+        <div class="card-title-row">
+          <h3>🎙️ MC Khuấy Động Phòng Live (Off-Screen Voice MC)</h3>
+          <span class="mc-badge">MC Không Nằm Trong Khung Hình • Tự Nhỏ Nhạc Khi Nói</span>
+        </div>
+
+        <div class="mc-input-row">
+          <input
+            type="text"
+            id="inputMcDirectText"
+            placeholder="Nhập lời thoại để MC hô vang ngay lập tức..."
+            value="Cả nhà ơi thả tim mạnh tay và lên quà để Idol nhảy bài cực cháy đêm nay nào!"
+          />
+          <select id="selectMcSfx">
+            <option value="airhorn">📢 Còi Hype (Airhorn)</option>
+            <option value="vip_siren">🚨 Còi Đại Gia VIP</option>
+            <option value="cheer_up">🎉 Tiếng Reo Hò</option>
+            <option value="pop_heart">💖 Tiếng Thả Tim</option>
+          </select>
+          <button id="btnMcSpeakNow" class="btn btn-accent">🎙️ MC Phát Ngay</button>
+        </div>
+
+        <div class="chat-sim-row">
+          <input type="text" id="inputChatSender" value="Minh Tuấn Fan" style="width: 140px" placeholder="Tên người chat" />
+          <input
+            type="text"
+            id="inputChatMessage"
+            class="flex-1"
+            value="Idol ơi nhảy bài K-Pop cực sung đi ạ!"
+            placeholder="Nhập bình luận khán giả để MC tự động trả lời..."
+          />
+          <button id="btnSendChatSim" class="btn btn-outline">💬 Gửi Bình Luận</button>
+        </div>
+
+        <div class="mc-log-box">
+          <div class="log-header">Nhật ký Lời dẫn Khuấy động của MC:</div>
+          <div id="mcHistoryList" class="log-list"></div>
+        </div>
+      </div>
+
+      <!-- Khối 3: Hàng Đợi Vũ Đạo & Thống Kê -->
+      <div class="sub-card">
+        <div class="card-title-row">
+          <h3>📋 Hàng Đợi Vũ Đạo Ưu Tiên (<span id="queueCountText">0</span> lượt chờ)</h3>
+          <span id="activeDanceStatusText" class="status-highlight">Đang ở trạng thái: IDLE</span>
+        </div>
+        <div id="danceQueueList" class="queue-list">
+          <div class="empty-note">Chưa có quà trong hàng đợi. Idol đang nhún nhảy chờ quà (Idle Groove).</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CỘT 3: THIẾT KẾ PHÒNG LIVE, SETUP KHUNG HÌNH & CẤU HÌNH MC -->
+    <section class="panel designer-panel">
+      <div class="panel-header">
+        <h2>🎨 Thiết Kế Phòng Live &amp; Setup Khung Hình</h2>
+      </div>
+
+      <div class="designer-scroll">
+        <!-- 1. Chủ Đề Phòng Live 1-Click -->
+        <div class="design-section">
+          <h4>1. Chọn Phong Cách Thiết Kế Phòng Live (Presets)</h4>
+          <div id="presetButtonsContainer" class="preset-grid"></div>
+        </div>
+
+        <!-- 2. Setup Khung Hình & Chế Độ Kết Xuất Idol -->
+        <div class="design-section">
+          <h4>2. Thiết Lập Khung Hình &amp; Góc Máy Idol</h4>
+          <div class="form-row-2">
+            <div class="form-group">
+              <label>Tỷ Lệ Khung Hình Live:</label>
+              <select id="cfgAspectRatio">
+                <option value="9:16">📱 9:16 Dọc (TikTok / Shorts / Reels)</option>
+                <option value="16:9">🖥️ 16:9 Ngang (YouTube / Facebook)</option>
+                <option value="1:1">⬛ 1:1 Vuông (Feed Live)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Chế Độ Hiển Thị Idol:</label>
+              <select id="cfgRenderMode">
+                <option value="3d_idol">✨ Idol Cận Cảnh Studio (60 FPS)</option>
+                <option value="video_loop">🎞️ Video Loop MP4 Ghép Nối Mượt</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row-2">
+            <div class="form-group">
+              <label>Phong Cách Nhân Vật Idol:</label>
+              <select id="cfgIdolStyle">
+                <option value="tiktok_muse">🌸 Idol TikTok Áo Hồng Kính Ngầu (Chuẩn Ảnh Mẫu)</option>
+                <option value="neon_queen">💎 Neon Queen (Xanh Cyan - Tím)</option>
+                <option value="kawaii_star">🎀 Kawaii Star (Hồng Pastel)</option>
+                <option value="cyber_valkyrie">⚡ Cyber Valkyrie (Xanh Điện Tử)</option>
+                <option value="gold_diva">👑 Luxury Gold Diva (Hoàng Gia)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Kiểu Viền Khung Hình:</label>
+              <select id="cfgBorderStyle">
+                <option value="none">📱 Chuẩn TikTok (Không Viền)</option>
+                <option value="neon_glow">✨ Viền Đèn Neon Phát Sáng</option>
+                <option value="gold_vip">👑 Viền Vàng Hoàng Gia VIP</option>
+                <option value="kawaii_pastel">🌸 Viền Hồng Kawaii</option>
+                <option value="minimal">⬜ Viền Mỏng Tối Giản</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="slider-group">
+            <label>Độ Phóng To Idol (Camera Zoom): <span id="valZoom">1.0x</span></label>
+            <input type="range" id="cfgCameraZoom" min="0.6" max="1.6" step="0.05" value="1.0" />
+          </div>
+
+          <div class="form-row-2">
+            <div class="slider-group">
+              <label>Dịch Ngang (X): <span id="valOffsetX">0px</span></label>
+              <input type="range" id="cfgOffsetX" min="-120" max="120" step="5" value="0" />
+            </div>
+            <div class="slider-group">
+              <label>Dịch Dọc (Y): <span id="valOffsetY">0px</span></label>
+              <input type="range" id="cfgOffsetY" min="-120" max="120" step="5" value="0" />
+            </div>
+          </div>
+
+          <label class="checkbox-label">
+            <input type="checkbox" id="cfgDynamicCamera" checked />
+            <span>🎥 Tự động lia máy &amp; nhún theo nhịp Bass khi nhảy (Dynamic Beat Camera)</span>
+          </label>
+        </div>
+
+        <!-- 2B. Tải Video Người Thật (.MP4) Lên Phòng Live -->
+        <div class="design-section" style="border: 1px solid rgba(0, 242, 254, 0.35); background: rgba(0, 242, 254, 0.05);">
+          <h4>📹 Tải Video Người Thật Nhảy (.MP4) Cho 5 Mức Quà</h4>
+          <p style="font-size: 11px; color: #94a3b8; margin: 0 0 8px 0; line-height: 1.4;">
+            Chọn 5 đoạn video người thật quay cùng 1 góc máy. Khi tải lên, hệ thống tự động lưu vào <code>assets/videos/</code> và bật chế độ <strong>Video Người Thật</strong>!
+          </p>
+
+          <div class="video-upload-list" style="display: flex; flex-direction: column; gap: 6px; margin-bottom: 8px;">
+            <div class="video-upload-row" style="display: flex; align-items: center; justify-content: space-between; gap: 8px; background: rgba(15, 23, 42, 0.7); padding: 6px 8px; border-radius: 6px;">
+              <span style="font-size: 11.5px; font-weight: 600; color: #10b981;">✨ 0. Chờ Quà (Idle Groove)</span>
+              <label class="btn btn-sm btn-outline" style="cursor: pointer; margin: 0;">
+                📂 Chọn .MP4
+                <input type="file" class="input-real-video" data-tier="idle" accept="video/mp4,video/webm" style="display: none;" />
+              </label>
+            </div>
+
+            <div class="video-upload-row" style="display: flex; align-items: center; justify-content: space-between; gap: 8px; background: rgba(15, 23, 42, 0.7); padding: 6px 8px; border-radius: 6px;">
+              <span style="font-size: 11.5px; font-weight: 600; color: #ff6bcb;">🌹 1. Quà Nhỏ 1–19 Xu (Cute)</span>
+              <label class="btn btn-sm btn-outline" style="cursor: pointer; margin: 0;">
+                📂 Chọn .MP4
+                <input type="file" class="input-real-video" data-tier="tier_1" accept="video/mp4,video/webm" style="display: none;" />
+              </label>
+            </div>
+
+            <div class="video-upload-row" style="display: flex; align-items: center; justify-content: space-between; gap: 8px; background: rgba(15, 23, 42, 0.7); padding: 6px 8px; border-radius: 6px;">
+              <span style="font-size: 11.5px; font-weight: 600; color: #c084fc;">🕶️ 2. Quà Vừa 20–199 Xu (Trend)</span>
+              <label class="btn btn-sm btn-outline" style="cursor: pointer; margin: 0;">
+                📂 Chọn .MP4
+                <input type="file" class="input-real-video" data-tier="tier_2" accept="video/mp4,video/webm" style="display: none;" />
+              </label>
+            </div>
+
+            <div class="video-upload-row" style="display: flex; align-items: center; justify-content: space-between; gap: 8px; background: rgba(15, 23, 42, 0.7); padding: 6px 8px; border-radius: 6px;">
+              <span style="font-size: 11.5px; font-weight: 600; color: #fbbf24;">💸 3. Quà VIP 200–999 Xu (Club)</span>
+              <label class="btn btn-sm btn-outline" style="cursor: pointer; margin: 0;">
+                📂 Chọn .MP4
+                <input type="file" class="input-real-video" data-tier="tier_3" accept="video/mp4,video/webm" style="display: none;" />
+              </label>
+            </div>
+
+            <div class="video-upload-row" style="display: flex; align-items: center; justify-content: space-between; gap: 8px; background: rgba(15, 23, 42, 0.7); padding: 6px 8px; border-radius: 6px;">
+              <span style="font-size: 11.5px; font-weight: 600; color: #f87171;">🦁 4. Đại Gia 1000+ Xu (Ultimate)</span>
+              <label class="btn btn-sm btn-outline" style="cursor: pointer; margin: 0;">
+                📂 Chọn .MP4
+                <input type="file" class="input-real-video" data-tier="tier_4" accept="video/mp4,video/webm" style="display: none;" />
+              </label>
+            </div>
+          </div>
+
+          <div id="videoUploadStatusText" style="font-size: 11px; color: #38bdf8; margin-bottom: 6px; min-height: 15px;"></div>
+
+          <label class="checkbox-label">
+            <input type="checkbox" id="chkVideoNativeAudio" />
+            <span>🎵 Phát nhạc gốc có sẵn trong Video người thật (Tự hạ nhỏ tiếng video khi MC nói)</span>
+          </label>
+        </div>
+
+        <!-- 3. Hiệu Ứng Đèn Sân Khấu & Nền Phòng Live -->
+        <div class="design-section">
+          <h4>3. Hiệu Ứng Ánh Sáng, Hạt &amp; Phông Nền</h4>
+          <div class="form-row-2">
+            <div class="form-group">
+              <label>Hiệu Ứng Hạt Sân Khấu:</label>
+              <select id="cfgParticleEffect">
+                <option value="gold_bokeh">✨ Đom Đóm Vàng Bokeh (Chuẩn Ảnh Mẫu)</option>
+                <option value="neon_sparks">⚡ Tia Lửa Điện Tử (Neon Sparks)</option>
+                <option value="floating_hearts">💖 Mưa Trái Tim Hồng</option>
+                <option value="gold_confetti">🎊 Pháo Giấy Hoàng Kim</option>
+                <option value="laser_matrix">🟢 Tia Laser Không Gian</option>
+                <option value="none">🚫 Tắt Hiệu Ứng Hạt</option>
+              </select>
+            </div>
+            <div class="slider-group">
+              <label>Cường Độ Đèn Sân Khấu: <span id="valLight">90%</span></label>
+              <input type="range" id="cfgLightIntensity" min="0" max="1" step="0.05" value="0.9" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>URL Ảnh Nền Tùy Chỉnh (Để trống dùng nền Sân khấu 3D):</label>
+            <input type="text" id="cfgCustomBgUrl" placeholder="https://example.com/stage-background.jpg" />
+          </div>
+
+          <label class="checkbox-label">
+            <input type="checkbox" id="cfgChromaKey" />
+            <span>🟩 Bật Phông Xanh (Chroma Key Green Screen) để tách nền trong OBS</span>
+          </label>
+        </div>
+
+        <!-- 4. Tùy Chỉnh Các Widget Hiển Thị Trên Phòng Live -->
+        <div class="design-section">
+          <h4>4. Bố Cục Widget &amp; Thông Điệp Phòng Live</h4>
+          <div class="form-group">
+            <label>Tiêu Đề Phòng Live:</label>
+            <input type="text" id="cfgRoomTitle" value="✨ AI IDOL DANCE STAGE ✨" />
+          </div>
+          <div class="form-row-2">
+            <div class="form-group">
+              <label>Tiêu Đề Thanh Mục Tiêu:</label>
+              <input type="text" id="cfgGoalTitle" value="🔥 MỤC TIÊU ĐẠI NHẠC HỘI VŨ TRỤ" />
+            </div>
+            <div class="form-group">
+              <label>Mục Tiêu Xu:</label>
+              <input type="number" id="cfgGoalTarget" value="2000" min="100" step="100" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Chữ Chạy Ngang Màn Hình (Marquee):</label>
+            <input type="text" id="cfgMarqueeText" />
+          </div>
+
+          <div class="checkbox-grid">
+            <label class="checkbox-label">
+              <input type="checkbox" id="chkHeaderBadge" checked />
+              <span>Hiện Tiêu Đề Phòng</span>
+            </label>
+            <label class="checkbox-label">
+              <input type="checkbox" id="chkGiftGoal" checked />
+              <span>Hiện Thanh Mục Tiêu Quà</span>
+            </label>
+            <label class="checkbox-label">
+              <input type="checkbox" id="chkLeaderboard" checked />
+              <span>Hiện Bảng Phong Thần</span>
+            </label>
+            <label class="checkbox-label">
+              <input type="checkbox" id="chkDanceMenu" checked />
+              <span>Hiện Menu Giá Vũ Đạo</span>
+            </label>
+            <label class="checkbox-label">
+              <input type="checkbox" id="chkNowDancing" checked />
+              <span>Hiện Khung Bài Đang Nhảy</span>
+            </label>
+            <label class="checkbox-label">
+              <input type="checkbox" id="chkMarquee" checked />
+              <span>Hiện Chữ Chạy Ngang</span>
+            </label>
+          </div>
+
+          <label class="checkbox-label" style="margin-top: 8px">
+            <input type="checkbox" id="chkMcSubtitle" />
+            <span>💬 Hiện dòng phụ đề nhỏ khi MC nói (Mặc định TẮT để khung hình chỉ có Idol)</span>
+          </label>
+        </div>
+
+        <!-- 5. Cấu Hình Giọng Nói MC & Tự Động Khuấy Động -->
+        <div class="design-section">
+          <h4>5. Cấu Hình Giọng AI MC &amp; Trộn Âm Thanh (Auto-Ducking)</h4>
+          <div class="form-row-2">
+            <div class="form-group">
+              <label>Giọng Đọc AI MC (0MB VRAM):</label>
+              <select id="cfgMcVoice">
+                <option value="vi-VN-NamMinhNeural">🎙️ Nam Minh (Giọng MC Nam Sôi Động)</option>
+                <option value="vi-VN-HoaiMyNeural">🎤 Hoài My (Giọng MC Nữ Năng Lượng)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Chu Kỳ Tự Khuấy Động (Giây):</label>
+              <input type="number" id="cfgAutoHypeSec" value="35" min="15" max="180" />
+            </div>
+          </div>
+
+          <div class="form-row-2">
+            <div class="slider-group">
+              <label>Âm Lượng Nhạc Nền: <span id="valBgmVol">65%</span></label>
+              <input type="range" id="cfgBgmVolume" min="0.1" max="1.0" step="0.05" value="0.65" />
+            </div>
+            <div class="slider-group">
+              <label>Mức Hạ Nhạc Khi MC Nói: <span id="valDuckRatio">25%</span></label>
+              <input type="range" id="cfgDuckingRatio" min="0.1" max="0.6" step="0.05" value="0.25" />
+            </div>
+          </div>
+
+          <label class="checkbox-label">
+            <input type="checkbox" id="chkMcEnabled" checked />
+            <span>🔊 Bật MC Khuấy Động Phòng Live</span>
+          </label>
+          <label class="checkbox-label">
+            <input type="checkbox" id="chkAutoHype" checked />
+            <span>🔥 Tự động lên tiếng khuấy động định kỳ khi phòng vắng quà</span>
+          </label>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/static/js/studio_controller.js?v=4" defer></script>
+</body>
+</html>

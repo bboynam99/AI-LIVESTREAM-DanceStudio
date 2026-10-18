@@ -1,0 +1,59 @@
+{
+  "presets": {
+    "tiktok_studio": {
+      "name": "TikTok Idol Dance (Chuẩn Ảnh Mẫu)",
+      "description": "Phông rèm đen Studio, đom đóm vàng Bokeh, Idol cận cảnh & giao diện TikTok Live chuẩn",
+      "primary_color": "#ff2d55",
+      "secondary_color": "#10b981",
+      "accent_color": "#fbbf24",
+      "bg_gradient": "linear-gradient(180deg, #0d0b0e 0%, #151217 50%, #09080a 100%)",
+      "particle_effect": "gold_bokeh",
+      "frame_border_style": "none",
+      "idol_character_style": "tiktok_muse"
+    },
+    "cyberpunk_neon": {
+      "name": "Cyberpunk Neon Club",
+      "description": "Sân khấu EDM tương lai với lưới laser tím-xanh neon và đèn chớp sôi động",
+      "primary_color": "#00f2fe",
+      "secondary_color": "#ff0844",
+      "accent_color": "#a855f7",
+      "bg_gradient": "radial-gradient(circle at 50% 35%, #2a0845 0%, #0b032d 55%, #050114 100%)",
+      "particle_effect": "neon_sparks",
+      "frame_border_style": "neon_glow",
+      "idol_character_style": "neon_queen"
+    },
+    "kpop_stage": {
+      "name": "K-Pop Music Core Stage",
+      "description": "Sân khấu đại nhạc hội Hàn Quốc rực rỡ ánh đèn Spotlight và pháo sáng",
+      "primary_color": "#38bdf8",
+      "secondary_color": "#f43f5e",
+      "accent_color": "#fbbf24",
+      "bg_gradient": "radial-gradient(circle at 50% 30%, #1e1b4b 0%, #0f172a 60%, #020617 100%)",
+      "particle_effect": "gold_confetti",
+      "frame_border_style": "neon_glow",
+      "idol_character_style": "cyber_valkyrie"
+    },
+    "kawaii_pink": {
+      "name": "Kawaii Pink Idol Room",
+      "description": "Phòng live ngọt ngào tông hồng Pastel cùng hiệu ứng bong bóng và tim bay",
+      "primary_color": "#ff6bcb",
+      "secondary_color": "#ffa8e2",
+      "accent_color": "#ffffff",
+      "bg_gradient": "radial-gradient(circle at 50% 40%, #591647 0%, #2d0b28 65%, #170414 100%)",
+      "particle_effect": "floating_hearts",
+      "frame_border_style": "kawaii_pastel",
+      "idol_character_style": "kawaii_star"
+    },
+    "luxury_vip": {
+      "name": "Luxury Gold VIP Lounge",
+      "description": "Không gian Hoàng Gia Đen - Vàng Kim đẳng cấp dành riêng cho các Đại Gia",
+      "primary_color": "#fbbf24",
+      "secondary_color": "#d97706",
+      "accent_color": "#fef3c7",
+      "bg_gradient": "radial-gradient(circle at 50% 35%, #422006 0%, #1c1004 60%, #090502 100%)",
+      "particle_effect": "gold_confetti",
+      "frame_border_style": "gold_vip",
+      "idol_character_style": "gold_diva"
+    }
+  }
+}

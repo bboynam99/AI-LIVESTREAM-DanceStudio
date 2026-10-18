@@ -1,0 +1,739 @@
+/* ==========================================================================
+   CSS SÂN KHẤU TIKTOK IDOL DANCE LIVE (stage.css)
+   Thiết kế chuẩn xác theo mẫu TikTok Live:
+   - Nền rèm nhung đen Studio + Hạt đom đóm vàng Bokeh
+   - Idol cận cảnh (Thigh-Up Portrait 85% khung hình) hoàn toàn không bị che khuất
+   - Chữ Neon "500x Dance" bên trái & 2 Viên Nang Vòm "Dance / I WILL DANCE" bên phải
+   - Luồng bình luận TikTok trong suốt phía dưới & Thanh công cụ tặng quà chuẩn TikTok
+   ========================================================================== */
+
+:root {
+  --primary-color: #ff2d55;
+  --secondary-color: #10b981;
+  --accent-color: #fbbf24;
+  --stage-bg: linear-gradient(180deg, #0b090d 0%, #141118 50%, #08060a 100%);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  user-select: none;
+}
+
+body.stage-body {
+  width: 100vw;
+  height: 100vh;
+  background-color: #040307;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  color: #ffffff;
+}
+
+body.stage-body.transparent-mode {
+  background-color: transparent !important;
+}
+
+/* Chủ đề (Themes) */
+body.theme-tiktok_studio {
+  --primary-color: #ff2d55;
+  --secondary-color: #10b981;
+  --accent-color: #fbbf24;
+  --stage-bg: linear-gradient(180deg, #0b090d 0%, #141118 50%, #08060a 100%);
+}
+
+body.theme-cyberpunk_neon {
+  --primary-color: #00f2fe;
+  --secondary-color: #ff0844;
+  --accent-color: #a855f7;
+  --stage-bg: radial-gradient(circle at 50% 35%, #2a0845 0%, #0b032d 55%, #050114 100%);
+}
+
+body.theme-kpop_stage {
+  --primary-color: #38bdf8;
+  --secondary-color: #f43f5e;
+  --accent-color: #fbbf24;
+  --stage-bg: radial-gradient(circle at 50% 30%, #1e1b4b 0%, #0f172a 60%, #020617 100%);
+}
+
+body.theme-kawaii_pink {
+  --primary-color: #ff6bcb;
+  --secondary-color: #ffa8e2;
+  --accent-color: #fff0f7;
+  --stage-bg: radial-gradient(circle at 50% 40%, #591647 0%, #2d0b28 65%, #170414 100%);
+}
+
+body.theme-luxury_vip {
+  --primary-color: #fbbf24;
+  --secondary-color: #d97706;
+  --accent-color: #fef3c7;
+  --stage-bg: radial-gradient(circle at 50% 35%, #422006 0%, #1c1004 60%, #090502 100%);
+}
+
+/* Khung chứa Sân Khấu tích hợp CSS Container Queries */
+.stage-container {
+  position: relative;
+  overflow: hidden;
+  background: var(--stage-bg);
+  transition: all 0.3s ease;
+  box-shadow: 0 0 45px rgba(0, 0, 0, 0.9);
+  container-type: size;
+  border-radius: 14px;
+}
+
+body.ratio-9-16 .stage-container {
+  height: 98vh;
+  aspect-ratio: 9 / 16;
+  max-width: 98vw;
+}
+
+body.ratio-16-9 .stage-container {
+  width: 96vw;
+  aspect-ratio: 16 / 9;
+  max-height: 96vh;
+}
+
+body.ratio-1-1 .stage-container {
+  height: 94vh;
+  aspect-ratio: 1 / 1;
+  max-width: 94vw;
+}
+
+body.obs-fullscreen .stage-container {
+  width: 100vw !important;
+  height: 100vh !important;
+  max-width: none !important;
+  max-height: none !important;
+  border-radius: 0 !important;
+}
+
+/* Kiểu Viền Khung Hình */
+.stage-container.border-neon_glow {
+  border: 2px solid var(--primary-color);
+  box-shadow: 0 0 20px var(--primary-color);
+}
+.stage-container.border-gold_vip {
+  border: 2.5px solid #fbbf24;
+  box-shadow: 0 0 24px rgba(251, 191, 36, 0.5);
+}
+.stage-container.border-kawaii_pastel {
+  border: 2.5px solid #ff85d8;
+}
+.stage-container.border-minimal {
+  border: 1px solid rgba(255, 255, 255, 0.16);
+}
+.stage-container.border-none {
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* Nền & Các lớp kết xuất */
+.stage-background {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  z-index: 1;
+}
+
+.video-engine-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  overflow: hidden;
+}
+
+.stage-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 0.22s ease-in-out, transform 0.3s ease;
+}
+
+.stage-video.active {
+  opacity: 1;
+}
+
+.idol-stage-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.stage-flash-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.65) 0%, rgba(255, 182, 193, 0.25) 60%, transparent 100%);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease-out;
+}
+
+.stage-flash-overlay.flash-active {
+  opacity: 1;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* ==========================================================================
+   GIAO DIỆN TIKTOK LIVE OVERLAY (TRONG SUỐT, GIỐNG HỆT ẢNH MẪU)
+   ========================================================================== */
+.stage-hud-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 2.8cqw 3cqw;
+  pointer-events: none;
+}
+
+/* 1. HÀNG TRÊN CÙNG: Chủ phòng + Follow + Lượt xem */
+.tiktok-top-section {
+  display: flex;
+  flex-direction: column;
+  gap: 1.8cqw;
+}
+
+.tiktok-header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.tiktok-host-pill {
+  display: inline-flex;
+  align-items: center;
+  background: rgba(0, 0, 0, 0.38);
+  backdrop-filter: blur(6px);
+  border-radius: 999px;
+  padding: 0.8cqw 1.2cqw 0.8cqw 0.8cqw;
+  gap: 1.8cqw;
+}
+
+.host-avatar {
+  width: clamp(24px, 7.5cqw, 36px);
+  height: clamp(24px, 7.5cqw, 36px);
+  border-radius: 50%;
+  background: linear-gradient(135deg, #f9a8d4, #ec4899);
+  border: 1.5px solid #fde047;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: clamp(12px, 4cqw, 18px);
+}
+
+.host-info {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+}
+
+.room-title-text {
+  font-size: clamp(9.5px, 3cqw, 14px);
+  font-weight: 700;
+  color: #ffffff;
+  max-width: 26cqw;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.host-likes {
+  font-size: clamp(7.5px, 2.3cqw, 11px);
+  color: rgba(255, 255, 255, 0.82);
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.tiktok-follow-btn {
+  background: linear-gradient(90deg, #ff2d55, #ff416c);
+  color: #ffffff;
+  font-size: clamp(8.5px, 2.6cqw, 12px);
+  font-weight: 700;
+  padding: 1.2cqw 2.8cqw;
+  border-radius: 999px;
+  margin-left: 0.6cqw;
+  white-space: nowrap;
+}
+
+.tiktok-viewers-right {
+  display: flex;
+  align-items: center;
+  gap: 1.4cqw;
+}
+
+.top-mini-avatars {
+  display: flex;
+  align-items: center;
+}
+
+.mini-gifter-bubble {
+  width: clamp(20px, 6cqw, 28px);
+  height: clamp(20px, 6cqw, 28px);
+  border-radius: 50%;
+  background: linear-gradient(135deg, #38bdf8, #818cf8);
+  border: 1.5px solid rgba(255, 255, 255, 0.8);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  margin-left: -1.4cqw;
+  font-size: clamp(6px, 1.8cqw, 8.5px);
+  font-weight: 800;
+  color: #fff;
+}
+
+.mini-gifter-bubble.g2 {
+  background: linear-gradient(135deg, #f472b6, #fb7185);
+}
+
+.viewer-count-pill {
+  background: rgba(0, 0, 0, 0.4);
+  border-radius: 999px;
+  padding: 1cqw 2.4cqw;
+  font-size: clamp(8.5px, 2.6cqw, 12px);
+  font-weight: 600;
+}
+
+.tiktok-close-x {
+  font-size: clamp(12px, 3.8cqw, 18px);
+  color: rgba(255, 255, 255, 0.85);
+  margin-left: 0.5cqw;
+}
+
+/* Hàng phụ: Bảng xếp hạng hằng ngày & Phòng trưng bày */
+.tiktok-sub-header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.tiktok-sub-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.2cqw;
+  background: rgba(255, 255, 255, 0.11);
+  backdrop-filter: blur(6px);
+  border-radius: 999px;
+  padding: 0.8cqw 2.4cqw;
+  font-size: clamp(7.5px, 2.3cqw, 11px);
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.92);
+  max-width: 56cqw;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.leaderboard-inline {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.2cqw;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.leaderboard-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  color: #fde047;
+  font-weight: 700;
+}
+
+.goal-pill {
+  background: rgba(88, 28, 135, 0.45);
+  border: 1px solid rgba(192, 132, 252, 0.35);
+  position: relative;
+}
+
+.goal-num {
+  color: #fde047;
+  font-weight: 700;
+}
+
+.goal-mini-bar {
+  width: 6cqw;
+  height: 3px;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 99px;
+  overflow: hidden;
+}
+
+.goal-fill {
+  height: 100%;
+  background: #f472b6;
+}
+
+/* ==========================================================================
+   2. KHU VỰC GIỮA TRÊN: Chữ Neon "500x Dance" & 2 Viên Nang Vòm "Dance / I WILL DANCE"
+   ========================================================================== */
+.tiktok-mid-floating {
+  position: absolute;
+  top: 14.5cqh;
+  left: 3.5cqw;
+  right: 3.5cqw;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  pointer-events: none;
+}
+
+/* Chữ Neon "500x Dance" góc trên bên trái của rèm đen */
+.neon-dance-watermark {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform: rotate(-4deg);
+  margin-top: 2cqh;
+  opacity: 0.9;
+}
+
+.neon-line-1 {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-style: italic;
+  font-weight: 900;
+  font-size: clamp(20px, 7.2cqw, 38px);
+  line-height: 0.95;
+  color: transparent;
+  -webkit-text-stroke: 1.2px #10b981;
+  text-shadow: 0 0 10px rgba(16, 185, 129, 0.75), 0 0 22px rgba(16, 185, 129, 0.4);
+}
+
+.neon-line-2 {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-style: italic;
+  font-weight: 800;
+  font-size: clamp(16px, 5.8cqw, 30px);
+  line-height: 1;
+  color: transparent;
+  -webkit-text-stroke: 1px #10b981;
+  text-shadow: 0 0 10px rgba(16, 185, 129, 0.75);
+  border-bottom: 1.5px solid rgba(16, 185, 129, 0.65);
+  padding-bottom: 2px;
+}
+
+.neon-sub-status {
+  margin-top: 4px;
+  font-size: clamp(7px, 2cqw, 10px);
+  font-weight: 700;
+  color: rgba(167, 243, 208, 0.88);
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.9);
+  max-width: 28cqw;
+  text-align: center;
+}
+
+.neon-timer-badge {
+  margin-top: 2px;
+  background: rgba(255, 45, 85, 0.85);
+  color: #fff;
+  font-size: clamp(7.5px, 2.2cqw, 11px);
+  font-weight: 900;
+  padding: 1px 6px;
+  border-radius: 99px;
+}
+
+.neon-queue-tag {
+  font-size: clamp(6.5px, 1.8cqw, 9px);
+  color: rgba(255, 255, 255, 0.55);
+  margin-top: 2px;
+}
+
+/* 2 Viên Nang Vòm (Dome Capsules) bên phải giống hệt ảnh mẫu */
+.tiktok-capsules-container {
+  display: flex;
+  align-items: flex-start;
+  gap: 2.6cqw;
+}
+
+.tiktok-dome-capsule {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.dome-glass {
+  width: clamp(36px, 11.5cqw, 56px);
+  height: clamp(46px, 14.5cqw, 70px);
+  border-radius: 999px 999px 12px 12px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.16) 0%, rgba(15, 23, 42, 0.55) 100%);
+  border: 1.5px solid rgba(255, 255, 255, 0.55);
+  border-top: 2.5px solid #fef08a;
+  box-shadow: 0 -3px 10px rgba(254, 240, 138, 0.55), inset 0 4px 10px rgba(255, 255, 255, 0.25);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  backdrop-filter: blur(4px);
+}
+
+.dome-icon {
+  font-size: clamp(18px, 6cqw, 30px);
+  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.5));
+  animation: floatDomeIcon 2s ease-in-out infinite alternate;
+}
+
+@keyframes floatDomeIcon {
+  from { transform: translateY(1px) scale(0.96); }
+  to { transform: translateY(-3px) scale(1.06); }
+}
+
+.dome-sub-tag {
+  font-size: clamp(4.5px, 1.3cqw, 6.5px);
+  font-weight: 900;
+  color: #f9a8d4;
+  text-transform: uppercase;
+  margin-top: 1px;
+}
+
+.dome-label {
+  margin-top: -4px;
+  background: linear-gradient(90deg, #ea580c, #f59e0b);
+  color: #ffffff;
+  font-size: clamp(6.5px, 1.95cqw, 9.5px);
+  font-weight: 900;
+  padding: 1px 5px;
+  border-radius: 4px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.6);
+  white-space: nowrap;
+  z-index: 2;
+}
+
+/* 3. THÔNG BÁO NỔ QUÀ GỌN GÀNG BÊN TRÁI (Không che mặt Idol) */
+.gift-alert-popup {
+  position: absolute;
+  top: 52cqh;
+  left: 3cqw;
+  background: linear-gradient(90deg, rgba(15, 10, 30, 0.85), rgba(255, 45, 85, 0.35));
+  backdrop-filter: blur(6px);
+  border-left: 3px solid #fde047;
+  border-radius: 999px;
+  padding: 1.2cqw 3.2cqw 1.2cqw 2cqw;
+  display: inline-flex;
+  align-items: center;
+  gap: 2cqw;
+  max-width: 78cqw;
+  animation: slideInLeft 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  z-index: 20;
+}
+
+@keyframes slideInLeft {
+  from { transform: translateX(-30px); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+.gift-alert-icon {
+  font-size: clamp(18px, 6cqw, 28px);
+}
+
+.gift-alert-sender {
+  font-size: clamp(8.5px, 2.6cqw, 12px);
+  font-weight: 800;
+  color: #fde047;
+}
+
+.gift-alert-detail {
+  font-size: clamp(7.5px, 2.2cqw, 10.5px);
+  color: #ffffff;
+}
+
+.gift-alert-dance {
+  font-size: clamp(7px, 2cqw, 9.5px);
+  font-weight: 800;
+  color: #6ee7b7;
+}
+
+/* ==========================================================================
+   4. KHU VỰC ĐÁY TRONG SUỐT: Luồng Bình Luận TikTok & Thanh Tặng Quà
+   ========================================================================== */
+.tiktok-bottom-section {
+  display: flex;
+  flex-direction: column;
+  gap: 1.8cqw;
+  margin-top: auto;
+  z-index: 10;
+}
+
+.hud-mc-subtitle {
+  align-self: flex-start;
+  max-width: 90%;
+  background: rgba(0, 0, 0, 0.55);
+  border: 1px solid rgba(253, 224, 71, 0.45);
+  border-radius: 99px;
+  padding: 0.8cqw 2.4cqw;
+  font-size: clamp(7.5px, 2.2cqw, 11px);
+  color: #fef08a;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+/* Luồng Chat Trong Suốt 100% (Nhìn xuyên thấu thấy chân Idol giống hệt ảnh mẫu) */
+.tiktok-chat-stream {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2cqw;
+  width: 86cqw;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.95);
+}
+
+.live-chat-feed-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1cqw;
+}
+
+.chat-line {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1.2cqw;
+  font-size: clamp(8px, 2.55cqw, 12.5px);
+  line-height: 1.25;
+}
+
+.chat-avatar {
+  width: clamp(15px, 4.5cqw, 22px);
+  height: clamp(15px, 4.5cqw, 22px);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.2);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: clamp(9px, 2.8cqw, 13px);
+}
+
+.badge-level {
+  background: linear-gradient(90deg, #2563eb, #3b82f6);
+  color: #fff;
+  font-size: clamp(6.5px, 1.9cqw, 9.5px);
+  font-weight: 800;
+  padding: 0.2cqw 1.2cqw;
+  border-radius: 99px;
+}
+
+.badge-clan {
+  background: linear-gradient(90deg, #ea580c, #f97316);
+  color: #fff;
+  font-size: clamp(6.5px, 1.9cqw, 9.5px);
+  font-weight: 800;
+  padding: 0.2cqw 1.2cqw;
+  border-radius: 99px;
+}
+
+.chat-highlight-text {
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.chat-user {
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.chat-msg {
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.circle-icon {
+  width: clamp(15px, 4.5cqw, 22px);
+  height: clamp(15px, 4.5cqw, 22px);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.16);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: clamp(8px, 2.4cqw, 11px);
+}
+
+.join-text, .like-text {
+  color: rgba(255, 255, 255, 0.9);
+}
+
+/* Thanh Nhập Tin Nhắn & Icon Tặng Quà Đáy Màn Hình */
+.tiktok-bottom-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2cqw;
+  padding-top: 0.5cqw;
+}
+
+.tiktok-input-pill {
+  flex: 1;
+  background: rgba(0, 0, 0, 0.42);
+  backdrop-filter: blur(6px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 999px;
+  padding: 1.6cqw 3.2cqw;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: clamp(8.5px, 2.6cqw, 12.5px);
+  color: rgba(255, 255, 255, 0.65);
+}
+
+.tiktok-action-icons {
+  display: flex;
+  align-items: center;
+  gap: 1.6cqw;
+}
+
+.tt-circle-btn {
+  width: clamp(24px, 7.5cqw, 36px);
+  height: clamp(24px, 7.5cqw, 36px);
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.45);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: clamp(11px, 3.6cqw, 17px);
+  position: relative;
+}
+
+.share-count {
+  position: absolute;
+  bottom: -2px;
+  right: -2px;
+  background: rgba(0, 0, 0, 0.8);
+  color: #fff;
+  font-size: clamp(6px, 1.6cqw, 8px);
+  padding: 0 3px;
+  border-radius: 99px;
+}
+
+/* Nút mở khóa âm thanh */
+.audio-unlock-banner {
+  position: fixed;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 999;
+}
+
+.unlock-btn {
+  background: linear-gradient(135deg, #ff2d55, #ff758c);
+  color: #fff;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 999px;
+  font-weight: 800;
+  font-size: 0.8rem;
+  cursor: pointer;
+  box-shadow: 0 0 20px rgba(255, 45, 85, 0.75);
+}

@@ -1,0 +1,219 @@
+{
+  "room_design": {
+    "room_title": "Mợ iu🌸",
+    "aspect_ratio": "9:16",
+    "theme_preset": "tiktok_studio",
+    "render_mode": "3d_idol",
+    "idol_character_style": "tiktok_muse",
+    "camera_zoom": 1.0,
+    "camera_offset_x": 0,
+    "camera_offset_y": 0,
+    "camera_dynamic_motion": true,
+    "stage_lighting_intensity": 0.85,
+    "particle_effect": "gold_bokeh",
+    "frame_border_style": "none",
+    "custom_bg_url": "",
+    "chroma_key_enabled": false,
+    "chroma_key_color": "#00ff00",
+    "use_video_native_audio": false,
+    "widgets": {
+      "show_header_badge": true,
+      "show_dance_menu": true,
+      "show_gift_goal": true,
+      "gift_goal_title": "Phòng trưng bày",
+      "gift_goal_target": 2000,
+      "show_leaderboard": true,
+      "show_now_dancing": true,
+      "show_marquee": true,
+      "marquee_text": "GIANG TUẤN ANH TUYỂN IDO NHẢY",
+      "show_mc_subtitle": false
+    }
+  },
+  "mc_config": {
+    "enabled": true,
+    "voice_id": "vi-VN-NamMinhNeural",
+    "voice_rate": "+18%",
+    "voice_pitch": "+4Hz",
+    "mc_volume": 1.0,
+    "bgm_volume": 0.65,
+    "bgm_ducking_ratio": 0.25,
+    "auto_hype_enabled": true,
+    "auto_hype_interval_sec": 35,
+    "mc_persona_style": "energetic_club",
+    "custom_hype_lines": [
+      "Anh em đang xem live thả tim đỏ màn hình giúp Idol lên xu hướng nha! Cảm ơn cả nhà rất nhiều!",
+      "Chỉ cần một bông Hoa Hồng hay chiếc Kính Ngầu là Idol sẽ bật nhạc nhảy ngay lập tức anh em ơi!",
+      "Đêm nay đại gia nào sẽ mở khóa vũ đạo Vũ Trụ Tối Thượng đây? Cùng chờ xem nhé!",
+      "Nhạc đang rất căng và Idol vẫn đang rất sung! Anh em comment bài nhảy yêu thích xuống bên dưới nào!"
+    ]
+  },
+  "queue_policy": {
+    "vip_interrupt_enabled": true,
+    "vip_interrupt_min_tier": 3,
+    "combo_aggregation_window_sec": 3.0,
+    "max_queue_size": 30
+  },
+  "dance_tiers": {
+    "idle": {
+      "tier_id": "idle",
+      "name": "Nhún Nhảy Chờ Quà (Idle Groove)",
+      "badge": "500x Dance",
+      "min_coins": 0,
+      "max_coins": 0,
+      "duration_sec": 0,
+      "bpm": 105,
+      "color": "#10b981",
+      "video_file": "/assets/videos/idle.mp4",
+      "bgm_file": "/assets/audio/idle_bgm.wav",
+      "camera_mode": "gentle_sway",
+      "light_mode": "soft_pulse",
+      "priority": 0
+    },
+    "tier_1": {
+      "tier_id": "tier_1",
+      "name": "Vũ Đạo Thả Tim Cute",
+      "badge": "100x Dance",
+      "min_coins": 1,
+      "max_coins": 19,
+      "duration_sec": 12,
+      "bpm": 120,
+      "color": "#ff6bcb",
+      "video_file": "/assets/videos/tier1_cute.mp4",
+      "bgm_file": "/assets/audio/tier1_bgm.wav",
+      "camera_mode": "cute_bounce",
+      "light_mode": "pink_hearts",
+      "priority": 1
+    },
+    "tier_2": {
+      "tier_id": "tier_2",
+      "name": "Vũ Đạo K-Pop Shuffle",
+      "badge": "300x Dance",
+      "min_coins": 20,
+      "max_coins": 199,
+      "duration_sec": 20,
+      "bpm": 130,
+      "color": "#a855f7",
+      "video_file": "/assets/videos/tier2_kpop.mp4",
+      "bgm_file": "/assets/audio/tier2_bgm.wav",
+      "camera_mode": "dynamic_pop",
+      "light_mode": "cyber_strobe",
+      "priority": 2
+    },
+    "tier_3": {
+      "tier_id": "tier_3",
+      "name": "Vũ Đạo Hip-Hop Club VIP",
+      "badge": "500x Dance",
+      "min_coins": 200,
+      "max_coins": 999,
+      "duration_sec": 28,
+      "bpm": 140,
+      "color": "#f59e0b",
+      "video_file": "/assets/videos/tier3_sexy.mp4",
+      "bgm_file": "/assets/audio/tier3_bgm.wav",
+      "camera_mode": "club_zoom_orbit",
+      "light_mode": "laser_club",
+      "priority": 3
+    },
+    "tier_4": {
+      "tier_id": "tier_4",
+      "name": "Siêu Vũ Đạo Vũ Trụ Tối Thượng",
+      "badge": "999x Dance",
+      "min_coins": 1000,
+      "max_coins": 9999999,
+      "duration_sec": 40,
+      "bpm": 152,
+      "color": "#ef4444",
+      "video_file": "/assets/videos/tier4_ultimate.mp4",
+      "bgm_file": "/assets/audio/tier4_bgm.wav",
+      "camera_mode": "overdrive_cinematic",
+      "light_mode": "universe_overdrive",
+      "priority": 4
+    }
+  },
+  "gift_catalog": [
+    {
+      "gift_id": "rose",
+      "name": "Hoa Hồng",
+      "icon": "🌹",
+      "coins": 1,
+      "tier_id": "tier_1"
+    },
+    {
+      "gift_id": "heart",
+      "name": "Thả Tim",
+      "icon": "💖",
+      "coins": 5,
+      "tier_id": "tier_1"
+    },
+    {
+      "gift_id": "ice_cream",
+      "name": "Kem Ốc Quế",
+      "icon": "🍦",
+      "coins": 10,
+      "tier_id": "tier_1"
+    },
+    {
+      "gift_id": "doughnut",
+      "name": "Bánh Donut",
+      "icon": "🍩",
+      "coins": 30,
+      "tier_id": "tier_2"
+    },
+    {
+      "gift_id": "sunglasses",
+      "name": "Kính Ngầu",
+      "icon": "🕶️",
+      "coins": 99,
+      "tier_id": "tier_2"
+    },
+    {
+      "gift_id": "perfume",
+      "name": "Nước Hoa Pháp",
+      "icon": "💎",
+      "coins": 150,
+      "tier_id": "tier_2"
+    },
+    {
+      "gift_id": "money_gun",
+      "name": "Súng Bắn Tiền",
+      "icon": "💸",
+      "coins": 300,
+      "tier_id": "tier_3"
+    },
+    {
+      "gift_id": "corgi",
+      "name": "Cún Corgi",
+      "icon": "🐕",
+      "coins": 500,
+      "tier_id": "tier_3"
+    },
+    {
+      "gift_id": "sports_car",
+      "name": "Siêu Xe Lamborghini",
+      "icon": "🏎️",
+      "coins": 800,
+      "tier_id": "tier_3"
+    },
+    {
+      "gift_id": "lion",
+      "name": "Sư Tử Vàng",
+      "icon": "🦁",
+      "coins": 1500,
+      "tier_id": "tier_4"
+    },
+    {
+      "gift_id": "dragon",
+      "name": "Rồng Thần Lửa",
+      "icon": "🐉",
+      "coins": 3000,
+      "tier_id": "tier_4"
+    },
+    {
+      "gift_id": "universe",
+      "name": "Vũ Trụ TikTok",
+      "icon": "🌌",
+      "coins": 5000,
+      "tier_id": "tier_4"
+    }
+  ]
+}
