@@ -17,6 +17,8 @@ Nhấp đúp vào tệp [`start_livestream.bat`](file:///d:/AI-LIVESTREAM/start_
 
 ### Cách 2: Chạy bằng dòng lệnh PowerShell / CMD
 ```powershell
+python -m pip install -r requirements.txt
+
 python main.py
 ```
 
